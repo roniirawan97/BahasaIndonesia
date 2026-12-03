@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif: Teks Laporan Hasil Observasi (Kelas VIII)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION & PROGRESS BAR -->
+  <header id="app-header" class="hidden">
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-icon">🌿</span>
+        <div>
+          <h1>Eksplorasi LHO</h1>
+          <small>Bahasa Indonesia • Kelas VIII SMP</small>
+        </div>
+      </div>
+      <div class="student-badge" id="header-student-info">
+        <span id="display-name">Peserta Didik</span> • <span id="display-class">VIII</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Navigasi Pembelajaran">
+      <button class="tab-btn active" data-target="sec-tujuan">1. Tujuan</button>
+      <button class="tab-btn" data-target="sec-materi">2. Materi</button>
+      <button class="tab-btn" data-target="sec-lab">3. Lab Analisis</button>
+      <button class="tab-btn" data-target="sec-latihan">4. Latihan (10)</button>
+      <button class="tab-btn" data-target="sec-kuis">5. Kuis (15)</button>
+      <button class="tab-btn" data-target="sec-refleksi">6. Refleksi</button>
+      <button class="tab-btn" data-target="sec-rekap">7. Rekap Hasil</button>
+    </nav>
+
+    <!-- Progress Indicator -->
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span>Progres Belajar</span>
+        <span id="progress-percent">14%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar" style="width: 14%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- =========================================================
+         0. HALAMAN PEMBUKA (LANDING PAGE)
+    ========================================================== -->
+    <section id="sec-intro" class="hero-section">
+      <div class="hero-card">
+        <div class="hero-visual">
+          <!-- Ilustrasi SVG bertema Lingkungan & Observasi -->
+          <svg viewBox="0 0 400 220" class="eco-illustration" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="220" rx="20" fill="#E8F5E9"/>
+            <circle cx="330" cy="50" r="28" fill="#FDD835" opacity="0.85"/>
+            <path d="M0 175 Q100 140 200 175 T400 165 L400 220 L0 220 Z" fill="#81C784"/>
+            <path d="M0 190 Q150 165 280 195 T400 185 L400 220 L0 220 Z" fill="#4CAF50"/>
+            <!-- Pohon & Daun -->
+            <rect x="75" y="105" width="14" height="65" rx="4" fill="#6D4C41"/>
+            <circle cx="82" cy="95" r="34" fill="#2E7D32"/>
+            <circle cx="62" cy="108" r="22" fill="#388E3C"/>
+            <circle cx="102" cy="108" r="22" fill="#43A047"/>
+            <!-- Kaca Pembesar Observasi -->
+            <circle cx="215" cy="110" r="44" fill="#FFFFFF" stroke="#00796B" stroke-width="8"/>
+            <line x1="247" y1="142" x2="285" y2="180" stroke="#004D40" stroke-width="10" stroke-linecap="round"/>
+            <!-- Objek Daun di dalam Kaca Pembesar -->
+            <path d="M195 120 Q215 80 238 95 Q225 130 195 120 Z" fill="#66BB6A"/>
+            <line x1="196" y1="119" x2="232" y2="98" stroke="#1B5E20" stroke-width="2.5"/>
+            <!-- Kupu-kupu kecil -->
+            <ellipse cx="150" cy="65" rx="8" ry="12" transform="rotate(-25 150 65)" fill="#FF7043"/>
+            <ellipse cx="162" cy="65" rx="8" ry="12" transform="rotate(25 162 65)" fill="#FFAB91"/>
+          </svg>
+        </div>
+
+        <div class="hero-content">
+          <span class="badge-kurikulum">Kurikulum Merdeka • Deep Learning</span>
+          <h1>Teks Laporan Hasil Observasi (LHO)</h1>
+          <p class="subtitle">Mata Pelajaran: <strong>Bahasa Indonesia</strong> | Kelas: <strong>VIII SMP</strong></p>
+          <p class="desc">
+            Mari mengamati alam sekitar secara kritis, membedakan fakta dengan opini, serta menyusun laporan pengamatan yang objektif dan sistematis!
+          </p>
+
+          <form id="start-form" class="start-form">
+            <div class="form-group">
+              <label for="student-name">Nama Lengkap Peserta Didik</label>
+              <input type="text" id="student-name" placeholder="Contoh: Raka Pratama" required />
+            </div>
+            <div class="form-group">
+              <label for="student-class">Kelas</label>
+              <select id="student-class" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VIII-A">Kelas VIII-A</option>
+                <option value="VIII-B">Kelas VIII-B</option>
+                <option value="VIII-C">Kelas VIII-C</option>
+                <option value="VIII-D">Kelas VIII-D</option>
+                <option value="VIII-E">Kelas VIII-E</option>
+                <option value="VIII-F">Kelas VIII-F</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              🚀 Mulai Pembelajaran
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         1. TUJUAN PEMBELAJARAN
+    ========================================================== -->
+    <section id="sec-tujuan" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 1 • Mindful Learning</span>
+          <h2>Tujuan Pembelajaran & Capaian</h2>
+        </div>
+
+        <div class="cp-box">
+          <strong>Capaian Pembelajaran:</strong>
+          <p>"Peserta didik memahami ciri-ciri dan struktur teks observasi secara kritis dan objektif."</p>
+        </div>
+
+        <p class="lead-text">Setelah mengikuti rangkaian aktivitas belajar pada media ini, kamu diharapkan mampu:</p>
+        <ul class="goal-list">
+          <li>
+            <span class="goal-num">1</span>
+            <div><strong>Mengidentifikasi pengertian</strong> teks laporan hasil observasi berdasarkan hakikat pengamatan ilmiah.</div>
+          </li>
+          <li>
+            <span class="goal-num">2</span>
+            <div><strong>Menjelaskan karakteristik</strong> teks laporan hasil observasi yang membedakannya dari teks deskripsi biasa.</div>
+          </li>
+          <li>
+            <span class="goal-num">3</span>
+            <div><strong>Mengidentifikasi ciri-ciri</strong> kebahasaan dan penyajian fakta dalam teks observasi.</div>
+          </li>
+          <li>
+            <span class="goal-num">4</span>
+            <div><strong>Menganalisis struktur</strong> teks laporan hasil observasi secara utuh dan runtut.</div>
+          </li>
+          <li>
+            <span class="goal-num">5</span>
+            <div><strong>Membedakan bagian</strong> pernyataan umum, deskripsi bagian, dan deskripsi manfaat pada teks nyata.</div>
+          </li>
+        </ul>
+
+        <div class="action-footer">
+          <button class="btn btn-primary next-tab" data-next="sec-materi">Lanjut ke Materi Pembelajaran →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MATERI PEMBELAJARAN
+    ========================================================== -->
+    <section id="sec-materi" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 2 • Meaningful Learning</span>
+          <h2>Materi Teks Laporan Hasil Observasi</h2>
+        </div>
+
+        <!-- Sub-tab Materi -->
+        <div class="materi-pills" id="materi-nav">
+          <button class="pill-btn active" data-materi="m-pengertian">Pengertian & Tujuan</button>
+          <button class="pill-btn" data-materi="m-ciri">Ciri-Ciri LHO</button>
+          <button class="pill-btn" data-materi="m-struktur">Struktur Teks</button>
+          <button class="pill-btn" data-materi="m-kaidah">Kaidah Kebahasaan</button>
+          <button class="pill-btn" data-materi="m-contoh">Contoh Teks Utuh</button>
+        </div>
+
+        <!-- Panel 1: Pengertian & Tujuan -->
+        <div class="materi-panel active" id="m-pengertian">
+          <h3>A. Pengertian Teks Laporan Hasil Observasi</h3>
+          <p>
+            <strong>Teks Laporan Hasil Observasi (LHO)</strong> adalah teks yang menyajikan informasi atau penjabaran umum mengenai suatu objek (makhluk hidup, benda, fenomena alam, atau situasi sosial) berdasarkan <strong>fakta hasil pengamatan langsung</strong> secara sistematis dan objektif.
+          </p>
+          <div class="info-callout">
+            <strong>💡 Tahukah Kamu?</strong><br>
+            Berbeda dengan teks deskripsi yang bersifat khusus dan subjektif (misalnya <em>"Kucingku si Belang sangat menggemaskan"</em>), Teks LHO membahas objek secara <strong>umum/universal</strong> dan <strong>apa adanya</strong> (misalnya <em>"Kucing merupakan mamalia karnivora dari famili Felidae..."</em>).
+          </div>
+
+          <h3>B. Tujuan Teks Observasi</h3>
+          <ul class="styled-list">
+            <li>Menyampaikan informasi faktual mengenai suatu objek secara apa adanya tanpa rekayasa.</li>
+            <li>Mengklasifikasikan atau mengelompokkan objek berdasarkan ciri-ciri ilmiah atau kriterianya.</li>
+            <li>Menjadi dasar pengambilan keputusan, pemecahan masalah, atau sumber pengetahuan bagi pembaca.</li>
+          </ul>
+        </div>
+
+        <!-- Panel 2: Ciri-Ciri -->
+        <div class="materi-panel" id="m-ciri">
+          <h3>C. Ciri-Ciri Teks Laporan Hasil Observasi</h3>
+          <div class="grid-2">
+            <div class="feature-box">
+              <h4>1. Bersifat Objektif</h4>
+              <p>Disusun berdasarkan keadaan objek yang sebenarnya, tidak memihak, dan bebas dari prasangka atau perasaan pribadi penulis.</p>
+            </div>
+            <div class="feature-box">
+              <h4>2. Berdasarkan Fakta</h4>
+              <p>Setiap informasi dapat dibuktikan kebenarannya melalui pengamatan indra, pengukuran, atau data ilmiah (bukan opini/khayalan).</p>
+            </div>
+            <div class="feature-box">
+              <h4>3. Bersifat Universal (Umum)</h4>
+              <p>Membahas objek sebagai sebuah kelas/kelompok secara menyeluruh, bukan milik pribadi tertentu.</p>
+            </div>
+            <div class="feature-box">
+              <h4>4. Disusun Secara Sistematis</h4>
+              <p>Mengikuti alur struktur yang teratur dari gambaran umum menuju rincian bagian hingga manfaatnya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Struktur -->
+        <div class="materi-panel" id="m-struktur">
+          <h3>D. Struktur Teks Laporan Hasil Observasi</h3>
+          <div class="structure-cards">
+            <div class="struct-item s-umum">
+              <div class="struct-badge">1. Pernyataan Umum (Definisi Umum)</div>
+              <p>Berisi pembuka yang memuat pengertian umum, nama ilmiah, klasifikasi, atau gambaran menyeluruh tentang objek yang diamati. Ditandai dengan kata kerja kopula seperti <em>adalah, ialah, merupakan, termasuk</em>.</p>
+            </div>
+            <div class="struct-item s-bagian">
+              <div class="struct-badge">2. Deskripsi Bagian</div>
+              <p>Berisi perincian bagian-bagian objek, ciri fisik, jenis-jenis, perilaku, atau karakteristik khusus yang ditemukan selama observasi.</p>
+            </div>
+            <div class="struct-item s-manfaat">
+              <div class="struct-badge">3. Deskripsi Manfaat (Simpulan)</div>
+              <p>Berisi kegunaan, fungsi, atau peran objek yang diamati bagi manusia, lingkungan, maupun ekosistem.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Kaidah Kebahasaan -->
+        <div class="materi-panel" id="m-kaidah">
+          <h3>E. Kaidah Kebahasaan Teks LHO</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kaidah Kebahasaan</th>
+                  <th>Penjelasan</th>
+                  <th>Contoh dalam Kalimat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kata/Frasa Nomina</strong></td>
+                  <td>Kata benda yang merujuk pada objek observasi.</td>
+                  <td><em>Tanaman lidah buaya, ekosistem kolam, serangga penyerbuk.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Verba Relasional (Kopula)</strong></td>
+                  <td>Kata kerja penghubung untuk mendefinisikan objek.</td>
+                  <td><em>adalah, ialah, merupakan, yaitu, digolongkan.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Verba Aktif</strong></td>
+                  <td>Menjelaskan perilaku atau aktivitas objek tanpa imbuhan pasif.</td>
+                  <td><em>Kupu-kupu <strong>mengisap</strong> nektar bunga pada pagi hari.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Istilah Teknis/Ilmiah</strong></td>
+                  <td>Kosakata khusus sesuai bidang ilmu objek pengamatan.</td>
+                  <td><em>Fotosintesis, klorofil, herbivora, habitat, polinasi.</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Kalimat Definisi & Deskripsi</strong></td>
+                  <td>Kalimat yang menjelaskan makna umum serta rincian sifat objek.</td>
+                  <td><em>Batangnya berbentuk silinder dengan tinggi mencapai 2 meter.</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 5: Contoh Teks -->
+        <div class="materi-panel" id="m-contoh">
+          <h3>F. Contoh Teks Laporan Hasil Observasi</h3>
+          <article class="sample-text-box">
+            <h4>Taman Toga (Tanaman Obat Keluarga) SMP Nusantara</h4>
+            <p class="tag-umum">
+              <strong>[Pernyataan Umum]</strong> Taman Tanaman Obat Keluarga (Toga) SMP Nusantara merupakan area hijau seluas 45 meter persegi yang terletak di sisi timur halaman sekolah. Taman ini berfungsi sebagai sarana edukasi lingkungan sekaligus apotek hidup bagi warga sekolah.
+            </p>
+            <p class="tag-bagian">
+              <strong>[Deskripsi Bagian]</strong> Di dalam taman tersebut terdapat lebih dari 18 jenis tanaman berkhasiat yang dikelompokkan berdasarkan bagian yang dimanfaatkan. Pada petak pertama tumbuh tanaman rimpang seperti jahe merah (<em>Zingiber officinale</em>), kunyit, dan temulawak dengan tinggi rata-rata 40 hingga 70 sentimeter. Petak kedua berisi tanaman berdaun obat, antara lain sirih hijau yang merambat pada tiang bambu, lidah buaya berdaging tebal, serta daun kumis kucing. Setiap tanaman dilengkapi papan nama ilmiah dan informasi kandungan zat aktifnya.
+            </p>
+            <p class="tag-manfaat">
+              <strong>[Deskripsi Manfaat]</strong> Keberadaan Taman Toga memberikan manfaat besar bagi kegiatan belajar IPA dan kesehatan warga sekolah. Daun sirih dan lidah buaya kerap dimanfaatkan unit kesehatan sekolah (UKS) sebagai pertolongan pertama untuk luka ringan, sedangkan rimpang jahe diolah siswa menjadi minuman herbal penghangat tubuh saat kegiatan ekstrakurikuler.
+            </p>
+          </article>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn btn-outline prev-tab" data-prev="sec-tujuan">← Tujuan</button>
+          <button class="btn btn-primary next-tab" data-next="sec-lab">Lanjut ke Laboratorium Analisis →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. LABORATORIUM ANALISIS TEKS
+    ========================================================== -->
+    <section id="sec-lab" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 3 • Eksplorasi & Analisis Kritis</span>
+          <h2>Laboratorium Analisis Teks LHO</h2>
+        </div>
+
+        <p class="lead-text">
+          Bacalah teks hasil pengamatan ekosistem kolam sekolah di bawah ini dengan saksama, lalu selesaikan <strong>3 Misi Analisis</strong> di bawahnya!
+        </p>
+
+        <div class="lab-reading-card">
+          <div class="lab-badge">🔬 Objek Observasi: Ekosistem Kolam Ikan Sekolah</div>
+          <h3>Ekosistem Kolam Ikan di Halaman Tengah Sekolah</h3>
+          <p id="p-lab-1" class="lab-para">
+            <strong>(Paragraf 1)</strong> Kolam ikan sekolah merupakan ekosistem buatan berukuran 4 x 2,5 meter dengan kedalaman air sekitar 80 sentimeter yang berada di taman tengah SMP Harapan Bangsa. Kolam ini dirancang sebagai habitat mikro bagi berbagai organisme air tawar sekaligus media pembelajaran biologi bagi peserta didik.
+          </p>
+          <p id="p-lab-2" class="lab-para">
+            <strong>(Paragraf 2)</strong> Komponen biotik di dalam kolam terdiri atas 35 ekor ikan nila (<em>Oreochromis niloticus</em>) berukuran 10–15 sentimeter, belasan ikan gupi, serta keong air yang menempel pada dinding batu alam. Di permukaan air tumbuh tanaman teratai berdaun lebar dan eceng gondok yang akarnya menjuntai ke dasar air. Sementara itu, komponen abiotik meliputi air tawar bersuhu 27°C dengan pH netral (7,2), batu koral, serta pompa aerator yang menghasilkan gelembung oksigen secara terus-menerus.
+          </p>
+          <p id="p-lab-3" class="lab-para">
+            <strong>(Paragraf 3)</strong> Ekosistem kolam ikan ini bermanfaat menjaga kelembapan udara di lingkungan sekitar kelas dan menjadi tempat pengamatan langsung rantai makanan air tawar. Selain itu, air kolam yang kaya unsur hara dimanfaatkan petugas kebun sekolah untuk menyiram tanaman hias di sekitar taman.
+          </p>
+        </div>
+
+        <!-- Misi 1: Pemetaan Struktur -->
+        <div class="lab-mission">
+          <h3>Misi 1: Identifikasi Struktur Teks</h3>
+          <p>Pasangkan setiap paragraf pada teks di atas ke dalam struktur Teks LHO yang tepat:</p>
+          <div class="mission-grid">
+            <div class="mission-row">
+              <span><strong>Paragraf 1</strong> (Definisi & ukuran kolam):</span>
+              <select id="lab-s1" class="lab-select">
+                <option value="">-- Pilih Struktur --</option>
+                <option value="umum">Pernyataan Umum</option>
+                <option value="bagian">Deskripsi Bagian</option>
+                <option value="manfaat">Deskripsi Manfaat</option>
+              </select>
+            </div>
+            <div class="mission-row">
+              <span><strong>Paragraf 2</strong> (Komponen biotik & abiotik):</span>
+              <select id="lab-s2" class="lab-select">
+                <option value="">-- Pilih Struktur --</option>
+                <option value="umum">Pernyataan Umum</option>
+                <option value="bagian">Deskripsi Bagian</option>
+                <option value="manfaat">Deskripsi Manfaat</option>
+              </select>
+            </div>
+            <div class="mission-row">
+              <span><strong>Paragraf 3</strong> (Kegunaan kolam & airnya):</span>
+              <select id="lab-s3" class="lab-select">
+                <option value="">-- Pilih Struktur --</option>
+                <option value="umum">Pernyataan Umum</option>
+                <option value="bagian">Deskripsi Bagian</option>
+                <option value="manfaat">Deskripsi Manfaat</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" id="btn-check-m1" class="btn btn-secondary btn-sm">Periksa Misi 1</button>
+          <div id="fb-m1" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Misi 2: Objektif vs Subjektif -->
+        <div class="lab-mission">
+          <h3>Misi 2: Uji Kalimat Objektif vs Subjektif</h3>
+          <p>Klik tombol klasifikasi pada tiap kalimat berikut untuk membedakan fakta observasi (Objektif) dan pendapat pribadi (Subjektif):</p>
+          <div id="lab-obj-container" class="obj-list"></div>
+          <button type="button" id="btn-check-m2" class="btn btn-secondary btn-sm">Periksa Misi 2</button>
+          <div id="fb-m2" class="feedback-box hidden"></div>
+        </div>
+
+        <!-- Misi 3: Penemuan Informasi Faktual -->
+        <div class="lab-mission">
+          <h3>Misi 3: Menemukan Informasi Faktual</h3>
+          <p>Berdasarkan teks observasi di atas, manakah <strong>dua pernyataan faktual</strong> yang benar? (Centang 2 kotak)</p>
+          <div class="fact-checks">
+            <label class="check-card">
+              <input type="checkbox" name="lab-fact" value="f1" />
+              <span>Kedalaman air kolam sekolah sekitar 80 sentimeter dengan pH air 7,2.</span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" name="lab-fact" value="f2" />
+              <span>Ikan gupi lebih indah dipandang dibandingkan ikan nila yang ada di kolam.</span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" name="lab-fact" value="f3" />
+              <span>Air kolam dimanfaatkan untuk menyiram tanaman hias karena kaya unsur hara.</span>
+            </label>
+            <label class="check-card">
+              <input type="checkbox" name="lab-fact" value="f4" />
+              <span>Tanaman teratai tumbuh di dasar kolam karena tidak membutuhkan cahaya matahari.</span>
+            </label>
+          </div>
+          <button type="button" id="btn-check-m3" class="btn btn-secondary btn-sm">Periksa Misi 3</button>
+          <div id="fb-m3" class="feedback-box hidden"></div>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn btn-outline prev-tab" data-prev="sec-materi">← Materi</button>
+          <button class="btn btn-primary next-tab" data-next="sec-latihan">Lanjut ke Latihan Interaktif →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. LATIHAN INTERAKTIF (10 SOAL VARIATIF + FEEDBACK LANGSUNG)
+    ========================================================== -->
+    <section id="sec-latihan" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 4 • Joyful Practice</span>
+          <h2>Latihan Interaktif (10 Soal Variatif)</h2>
+        </div>
+        <p class="lead-text">
+          Jawablah setiap soal di bawah ini. Kamu akan langsung mendapatkan <strong>umpan balik penjelasan</strong> setelah menekan tombol periksa pada tiap nomor!
+        </p>
+
+        <div class="score-banner">
+          <span>Skor Latihan Sementara: <strong id="latihan-live-score">0</strong> / 100</span>
+          <span>Terjawab: <strong id="latihan-answered-count">0</strong> / 10</span>
+        </div>
+
+        <div id="latihan-container" class="latihan-wrapper"></div>
+
+        <div class="action-footer">
+          <button class="btn btn-outline prev-tab" data-prev="sec-lab">← Lab Analisis</button>
+          <button class="btn btn-primary next-tab" data-next="sec-kuis">Lanjut ke Kuis Evaluasi →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. KUIS EVALUASI (15 SOAL PG A-E, C1-C4, ACAK, TIMER)
+    ========================================================== -->
+    <section id="sec-kuis" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 5 • Evaluasi HOTS (C1–C4)</span>
+          <h2>Kuis Evaluasi Akhir</h2>
+        </div>
+
+        <!-- Intro Kuis -->
+        <div id="quiz-intro" class="quiz-intro-box">
+          <h3>Petunjuk Pengerjaan Kuis Evaluasi:</h3>
+          <ul>
+            <li>Terdiri dari <strong>15 soal Pilihan Ganda (A–E)</strong> tingkat C1 hingga C4 berbasis stimulus teks.</li>
+            <li>Urutan soal dan pilihan jawaban diacak secara otomatis.</li>
+            <li>Waktu pengerjaan dihitung otomatis untuk rekapitulasi hasil belajar.</li>
+            <li>Skor akhir dan pembahasan lengkap akan muncul setelah kamu menekan tombol <strong>Selesai & Lihat Nilai</strong>.</li>
+          </ul>
+          <button type="button" id="btn-start-quiz" class="btn btn-primary btn-lg">⏱️ Mulai Kuis Sekarang</button>
+        </div>
+
+        <!-- Area Soal Kuis -->
+        <div id="quiz-area" class="hidden">
+          <div class="quiz-topbar">
+            <span class="timer-badge">⏱️ Waktu: <strong id="quiz-timer">00:00</strong></span>
+            <span class="count-badge">Terjawab: <strong id="quiz-progress-text">0/15</strong></span>
+          </div>
+
+          <div id="quiz-questions-list"></div>
+
+          <div class="quiz-submit-area">
+            <button type="button" id="btn-submit-quiz" class="btn btn-success btn-lg">✅ Selesai & Hitung Nilai</button>
+          </div>
+        </div>
+
+        <!-- Hasil & Pembahasan Kuis -->
+        <div id="quiz-result-area" class="hidden">
+          <div class="result-summary-card">
+            <h3>Hasil Kuis Evaluasi Kamu</h3>
+            <div class="score-circle">
+              <span id="final-quiz-score">0</span>
+              <small>Nilai Akhir</small>
+            </div>
+            <div class="result-stats">
+              <div class="stat-pill correct">✔ Benar: <strong id="quiz-correct-count">0</strong></div>
+              <div class="stat-pill wrong">✖ Salah: <strong id="quiz-wrong-count">0</strong></div>
+              <div class="stat-pill time">⏱️ Durasi: <strong id="quiz-duration-text">00:00</strong></div>
+            </div>
+            <div class="result-actions">
+              <button type="button" id="btn-retry-quiz" class="btn btn-outline">🔄 Ulangi Kuis</button>
+              <button type="button" class="btn btn-primary next-tab" data-next="sec-refleksi">Lanjut ke Refleksi →</button>
+            </div>
+          </div>
+
+          <h3 class="pembahasan-title">📖 Pembahasan Lengkap Kuis</h3>
+          <div id="quiz-review-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. REFLEKSI PEMBELAJARAN
+    ========================================================== -->
+    <section id="sec-refleksi" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 6 • Metakognisi</span>
+          <h2>Refleksi Pembelajaran</h2>
+        </div>
+        <p class="lead-text">
+          Luangkan waktu sejenak untuk merefleksikan proses belajarmu hari ini dengan jujur.
+        </p>
+
+        <form id="reflection-form" class="reflection-form">
+          <div class="form-group">
+            <label for="ref-1">1. Apa pengetahuan baru yang paling berkesan yang kamu peroleh hari ini?</label>
+            <textarea id="ref-1" rows="3" placeholder="Tuliskan pemahaman barumu tentang teks laporan hasil observasi..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="ref-2">2. Bagian materi atau aktivitas mana yang paling mudah kamu pahami?</label>
+            <textarea id="ref-2" rows="2" placeholder="Contoh: Membedakan fakta dan opini pada laboratorium analisis..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="ref-3">3. Bagian mana yang masih terasa sulit dan ingin kamu pelajari lebih lanjut?</label>
+            <textarea id="ref-3" rows="2" placeholder="Tuliskan bagian yang masih membingungkan atau tulis 'Sudah paham semua'..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="ref-4">4. Bagaimana penerapan keterampilan observasi ini dalam kehidupan sehari-harimu?</label>
+            <textarea id="ref-4" rows="3" placeholder="Contoh: Lebih teliti memeriksa kebenaran informasi sebelum membagikannya..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">💾 Simpan Refleksi & Lihat Rekapitulasi</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. REKAPITULASI HASIL BELAJAR & KIRIM KE SPREADSHEET
+    ========================================================== -->
+    <section id="sec-rekap" class="content-section hidden">
+      <div class="card">
+        <div class="section-header">
+          <span class="step-pill">Tahap 7 • Laporan Capaian</span>
+          <h2>Rekapitulasi Hasil Belajar</h2>
+        </div>
+
+        <div id="rekap-print-area" class="rekap-box">
+          <div class="rekap-header">
+            <h3>Sertifikat & Laporan Hasil Belajar</h3>
+            <p>Mata Pelajaran Bahasa Indonesia • Kelas VIII SMP</p>
+          </div>
+
+          <table class="rekap-table">
+            <tbody>
+              <tr>
+                <th>Nama Peserta Didik</th>
+                <td id="rec-name">-</td>
+              </tr>
+              <tr>
+                <th>Kelas</th>
+                <td id="rec-class">-</td>
+              </tr>
+              <tr>
+                <th>Tanggal Pengerjaan</th>
+                <td id="rec-date">-</td>
+              </tr>
+              <tr>
+                <th>Skor Latihan Interaktif (10 Soal)</th>
+                <td id="rec-latihan">0 / 100</td>
+              </tr>
+              <tr>
+                <th>Jumlah Soal Kuis Benar / Salah</th>
+                <td><span id="rec-benar">0</span> Benar / <span id="rec-salah">0</span> Salah (dari 15 soal)</td>
+              </tr>
+              <tr>
+                <th>Nilai Akhir Kuis Evaluasi</th>
+                <td><strong class="highlight-score" id="rec-nilai">0</strong></td>
+              </tr>
+              <tr>
+                <th>Waktu Pengerjaan Kuis</th>
+                <td id="rec-waktu">-</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="rekap-refleksi">
+            <h4>Catatan Refleksi Peserta Didik:</h4>
+            <p><strong>Pengetahuan Baru:</strong> <span id="rec-ref1">-</span></p>
+            <p><strong>Bagian Mudah:</strong> <span id="rec-ref2">-</span></p>
+            <p><strong>Bagian Sulit:</strong> <span id="rec-ref3">-</span></p>
+            <p><strong>Penerapan Sehari-hari:</strong> <span id="rec-ref4">-</span></p>
+          </div>
+        </div>
+
+        <!-- Status Pengiriman Google Spreadsheet -->
+        <div class="sync-panel">
+          <button type="button" id="btn-send-gsheet" class="btn btn-success btn-lg">
+            📤 Kirim Hasil ke Guru (Google Spreadsheet)
+          </button>
+          <button type="button" onclick="window.print()" class="btn btn-outline">
+            🖨️ Cetak / Simpan PDF
+          </button>
+          <p id="gsheet-status" class="sync-status"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Media Pembelajaran Interaktif Bahasa Indonesia Kelas VIII • Kurikulum Merdeka</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
